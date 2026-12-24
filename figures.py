@@ -726,7 +726,10 @@ def fig7_4():
     st.band(INK, 6, filter="b74", extra=f'opacity="0.35" transform="matrix(1 0 {-s} {-k} {s * base:g} {(1 + k) * base:g})"')
     f.put(st.band(NAVY, 6).add(fill=YELLOW))
     st = Stack("Cute", X3[1], base, 70).band(INK, 16, dx=3, dy=4, filter="b74s", extra='opacity="0.35"')
-    f.put(st.band(WHITE, 16).add(fill=RED))
+    st.band(WHITE, 16)
+    for sw in (12, 8, 5):   # the browser can leave a dot in the round holes of the "C" and the "e"; thinner lines cover it
+        st.add(stroke=WHITE, sw=sw)
+    f.put(st.add(fill=RED))
     st = Stack("Deep", X3[2], base, 62).add(fill=YELLOW)
     f.defs.append(f'<clipPath id="c74"><use href="#{st.id}"/></clipPath><mask id="m74"><rect width="560" height="194" fill="white"/>'
                   f'<use href="#{st.id}" x="4" y="4" fill="black"/></mask>')
