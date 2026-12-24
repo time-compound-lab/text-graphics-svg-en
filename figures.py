@@ -396,7 +396,7 @@ def misprint(st: Stack, d, blend="multiply"):
 
 
 def fig2_1():
-    cw, ch, gap = 130, 126, 8
+    cw, ch, gap = 130, 128, 8   # the height must be a multiple of 8, or the PDF ends in a half-covered row: a gray line
     f = Fig(4 * cw + 5 * gap, 3 * ch + 4 * gap, WHITE)
     f.defs += [FILL, NEON_DEFS, lin("g_line", [(0, RED), (1, NAVY)], x2=1, y2=0), stripe("p_stripe", 8, 4), blur("f_soft", 3),
                '<path id="arch" d="M 10,92 Q 65,14 120,92"/>']
@@ -729,6 +729,7 @@ def fig7_4():
     st.band(WHITE, 16)
     for sw in (12, 8, 5):   # the browser can leave a dot in the round holes of the "C" and the "e"; thinner lines cover it
         st.add(stroke=WHITE, sw=sw)
+    st.layers.append(f'<circle cx="228.5" cy="89.5" r="4" fill="{WHITE}"/>')   # the middle of the "C" is just out of reach of the 16-wide line
     f.put(st.add(fill=RED))
     st = Stack("Deep", X3[2], base, 62).add(fill=YELLOW)
     f.defs.append(f'<clipPath id="c74"><use href="#{st.id}"/></clipPath><mask id="m74"><rect width="560" height="194" fill="white"/>'
