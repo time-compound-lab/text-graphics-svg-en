@@ -421,6 +421,8 @@ def fig2_1():
              lambda: st.extrude(8, lambda t: NAVY).add(fill=RED, stroke=NAVY, sw=1.5),
              lambda: st.extrude(8, lambda t: mix(OSHI_FRONT, OSHI_BACK, t)).add(fill=YELLOW),
              lambda: neon(st), lambda: misprint(st, 1.6)][i]()
+            if word == "Loud":   # the 5-wide white line leaves a slit of yellow in the middle of the "o"
+                st.layers.insert(-1, f'<ellipse cx="194.1" cy="69" rx="3" ry="8" fill="{WHITE}"/>')
             f.put(st)
         f.label(x + cw / 2, name, y + ch - 12, fill=WHITE if dark else INK, size=17)
     f.save("fig2-1_effects.svg")

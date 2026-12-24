@@ -34,7 +34,7 @@ From a mood word (alphabetical) to the recipe chapter and the first knob to turn
 - **quiet**: hollow letters (Chapter 4), or a faint shadow (Chapter 7). Use fewer layers and a smaller difference in lightness
 - **racing, checkered flag**: checks (Chapter 6). Make the two colors far apart in lightness
 - **readable from afar**: outlined letters, or stacked outlines (Chapter 3). Thicken the outer outline, and alternate light and dark
-- **remembered by shape**: text on a path (Chapter 11). Choose the shape of the path, with a radius at least three times the font size
+- **remembered by shape**: text on a path (Chapter 11). Choose the shape of the path, with a radius at least three times the font size, and add letter spacing if it curves down like a smile
 - **set down on a surface**: a shadow on the floor (Chapter 7). Slant the shadow and squash it
 - **solid**: extrusion with shading (Chapter 8). Make the side darker toward the back
 - **special**: neon, or a halo (Chapter 9). Darken the background

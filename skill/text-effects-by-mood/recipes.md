@@ -247,7 +247,7 @@ Ask only for something "retro," and you leave it to the other side to decide amo
 ### Mood Knobs
 
 - **Shape of the path**: an arch is a storefront or a school crest. A circle is a badge or a stamp. A wave is a fun, joking voice (where it breaks: past one and a half cycles, the words look seasick).
-- **Radius of the curve**: the gentler, the calmer (where it breaks: below 3 times the font size, the tops of the letters collide on a smile).
+- **Radius of the curve**: the gentler, the calmer (where it breaks: on a smile, the tops of the letters collide. Keep the radius at least 3 times the font size, and add letter spacing of about 15 percent of the font size as well).
 - **Receding**: the letters go off into the distance and add depth (where it breaks: if you don't thin the outlines, they swallow the far letters).
 - **Angle of the slant**: speed, leaning into a run (where it breaks: past 20 degrees, the letters look stretched sideways).
 
