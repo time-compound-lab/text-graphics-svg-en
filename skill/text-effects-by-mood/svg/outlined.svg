@@ -1,0 +1,19 @@
+<svg width="330" height="170"
+  xmlns="http://www.w3.org/2000/svg">
+  <style>
+  @import "https://fonts.googleapis.com/\
+css2?family=Titan+One";
+  </style>
+  <defs>
+    <text id="w" x="165" y="122" text-anchor="middle"
+      font-family="Titan One"
+      font-weight="400"
+      font-size="110">Pop</text>
+  </defs>
+  <!-- Write the bottom layer first -->
+  <use href="#w" fill="#1d3557" stroke="#1d3557"
+       stroke-width="30" stroke-linejoin="round"/>
+  <use href="#w" fill="#ffffff" stroke="#ffffff"
+       stroke-width="16" stroke-linejoin="round"/>
+  <use href="#w" fill="#e63946"/>
+</svg>

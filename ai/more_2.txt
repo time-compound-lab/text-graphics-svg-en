@@ -1,0 +1,12 @@
+Make a headline as SVG on top of HTML.
+
+Words: More Fun
+Mood: fun, but not cheap. You want to pick it up
+Size: a headline. Font size 76, in a 520×200 frame
+Background: plain cream
+Light: from the upper left
+Font: Noto Sans Black
+Main effect: outlined letters. Visible widths, from the inside out: white 5, navy 6
+Supporting effects: a gradient fill, yellow at the top and red at the bottom (stops at 0.2 and 0.8). An extrusion toward the lower right (depth 8)
+Rules: outlines alternate light and dark. Round the stroke corners. It must stay readable in grayscale and at small sizes
+Send back: a layer table (bottom layer first) and one HTML file with SVG on top of HTML

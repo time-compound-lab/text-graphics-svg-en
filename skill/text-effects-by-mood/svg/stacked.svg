@@ -1,0 +1,21 @@
+<svg width="480" height="190"
+  xmlns="http://www.w3.org/2000/svg">
+  <style>
+  @import "https://fonts.googleapis.com/\
+css2?family=Titan+One";
+  </style>
+  <defs>
+    <text id="w" x="240" y="128" text-anchor="middle"
+      font-family="Titan One"
+      font-weight="400"
+      font-size="120">Lively</text>
+  </defs>
+  <!-- Strokes: 36, 24, 12 -->
+  <use href="#w" fill="#1d3557" stroke="#1d3557"
+       stroke-width="36" stroke-linejoin="round"/>
+  <use href="#w" fill="#ffffff" stroke="#ffffff"
+       stroke-width="24" stroke-linejoin="round"/>
+  <use href="#w" fill="#e63946" stroke="#e63946"
+       stroke-width="12" stroke-linejoin="round"/>
+  <use href="#w" fill="#ffd23f"/>
+</svg>

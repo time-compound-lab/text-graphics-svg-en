@@ -1,0 +1,29 @@
+<svg width="400" height="190"
+  xmlns="http://www.w3.org/2000/svg">
+  <style>
+  @import "https://fonts.googleapis.com/\
+css2?family=Anton";
+  </style>
+  <defs>
+    <text id="w" x="194" y="142" text-anchor="middle"
+      font-family="Anton"
+      font-weight="400"
+      font-size="120">Heavy</text>
+  </defs>
+  <!-- Back copy first, and darkest -->
+  <g stroke-width="4" stroke-linejoin="round">
+    <use href="#w" x="12" y="12"
+         fill="#5a3300" stroke="#5a3300"/>
+    <use href="#w" x="10" y="10"
+         fill="#6f4000" stroke="#6f4000"/>
+    <use href="#w" x="8" y="8"
+         fill="#844e00" stroke="#844e00"/>
+    <use href="#w" x="6" y="6"
+         fill="#985b00" stroke="#985b00"/>
+    <use href="#w" x="4" y="4"
+         fill="#ad6900" stroke="#ad6900"/>
+    <use href="#w" x="2" y="2"
+         fill="#c27600" stroke="#c27600"/>
+  </g>
+  <use href="#w" fill="#ffd23f"/>
+</svg>

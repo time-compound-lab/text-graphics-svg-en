@@ -1,0 +1,22 @@
+<svg width="440" height="180"
+  xmlns="http://www.w3.org/2000/svg">
+  <style>
+  @import "https://fonts.googleapis.com/\
+css2?family=Shrikhand";
+  </style>
+  <defs>
+    <text id="w" x="220" y="128" text-anchor="middle"
+      font-family="Shrikhand"
+      font-weight="400"
+      font-size="120">Retro</text>
+    <clipPath id="in"><use href="#w"/></clipPath>
+  </defs>
+  <!-- 2 and 3: inside the letters only -->
+  <use href="#w" fill="#e63946"/>
+  <use href="#w" fill="none" stroke="#ffffff"
+       stroke-width="10" stroke-linejoin="round"
+       clip-path="url(#in)"/>
+  <use href="#w" fill="none" stroke="#e63946"
+       stroke-width="6" stroke-linejoin="round"
+       clip-path="url(#in)"/>
+</svg>

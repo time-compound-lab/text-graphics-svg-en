@@ -1,0 +1,31 @@
+<svg width="440" height="180"
+  xmlns="http://www.w3.org/2000/svg">
+  <style>
+  @import "https://fonts.googleapis.com/\
+css2?family=Lilita+One";
+  </style>
+  <defs>
+    <text id="w" x="220" y="132" text-anchor="middle"
+      font-family="Lilita One"
+      font-weight="400"
+      font-size="120">JUICY</text>
+    <!-- Fill: yellow on top, red below -->
+    <linearGradient id="fill"
+      x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.2" stop-color="#ffd23f"/>
+      <stop offset="0.8" stop-color="#e63946"/>
+    </linearGradient>
+    <!-- Line: red on top, yellow below -->
+    <linearGradient id="line"
+      x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.2" stop-color="#e63946"/>
+      <stop offset="0.8" stop-color="#ffd23f"/>
+    </linearGradient>
+  </defs>
+  <use href="#w" fill="#1d3557" stroke="#1d3557"
+       stroke-width="30" stroke-linejoin="round"/>
+  <use href="#w" fill="url(#line)"
+       stroke="url(#line)"
+       stroke-width="16" stroke-linejoin="round"/>
+  <use href="#w" fill="url(#fill)"/>
+</svg>

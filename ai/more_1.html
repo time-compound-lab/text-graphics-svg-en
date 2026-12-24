@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>More Fun</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #ffd02e;
+  }
+
+  /* HTML layer, underneath */
+  .disc {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    width: min(92vw, 112vh);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #ffa62b;
+    transform: translate(-50%, -50%);
+  }
+
+  /* SVG layer, on top */
+  h1 { position: relative; z-index: 1; margin: 0; line-height: 0; }
+  button {
+    padding: 0;
+    border: 0;
+    border-radius: 32px;
+    background: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:focus-visible { outline: 6px solid #1d1238; }
+  svg {
+    display: block;
+    width: min(94vw, 118vh);
+    height: auto;
+    overflow: visible;
+  }
+  text {
+    font-family: "Noto Sans", sans-serif;
+    font-weight: 900;
+    text-anchor: middle;
+    stroke-linejoin: round;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .side { fill: #1d1238; stroke: #1d1238; stroke-width: 12; }
+  .face { stroke: #1d1238; stroke-width: 12; paint-order: stroke; }
+
+  .letter {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: land .75s both;
+    animation-delay: calc(var(--i) * 55ms);
+  }
+  @keyframes land {
+    0%   { transform: translateY(-160px) scale(.85, 1.15); opacity: 0; }
+    45%  { transform: translateY(0) scale(1.16, .78); opacity: 1; }
+    68%  { transform: translateY(-26px) scale(.95, 1.07); }
+    86%  { transform: translateY(0) scale(1.04, .95); }
+    100% { transform: none; opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .letter { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="disc"></div>
+
+  <h1>
+    <button type="button" aria-label="More Fun">
+      <svg id="art" viewBox="0 0 1000 800" aria-hidden="true"></svg>
+    </button>
+  </h1>
+
+<script>
+  const NS = "http://www.w3.org/2000/svg";
+  const art = document.getElementById("art");
+  const pen = document.createElement("canvas").getContext("2d");
+
+  const WIDTH = 880;   // width each word fills
+  const GAP = 0.03;    // space between letters, in em
+  const DEPTH = 16;    // thickness of the 3D side
+  const MAX_U = 7;     // Fuuuuuuun
+  let uCount = 1;
+
+  const more = [
+    { c: "M", fill: "#ff4b3e", tilt: -6, lift: 0 },
+    { c: "o", fill: "#ffffff", tilt: 5,  lift: .05 },
+    { c: "r", fill: "#2f6bff", tilt: -4, lift: -.01 },
+    { c: "e", fill: "#ff8fcf", tilt: 7,  lift: .04 }
+  ];
+
+  function fun() {
+    const fills = ["#ffffff", "#ff8fcf", "#19b37a", "#ff4b3e"];
+    const us = Array.from({ length: uCount }, (_, i) => ({
+      c: "u",
+      fill: fills[i % fills.length],
+      tilt: i % 2 ? -7 : 6,
+      lift: i % 2 ? -.06 : .06
+    }));
+    return [
+      { c: "F", fill: "#19b37a", tilt: -5, lift: 0 },
+      ...us,
+      { c: "n", fill: "#2f6bff", tilt: uCount % 2 ? -5 : 5, lift: 0 }
+    ];
+  }
+
+  function el(name, attrs, parent) {
+    const node = document.createElementNS(NS, name);
+    for (const key in attrs) node.setAttribute(key, attrs[key]);
+    parent.appendChild(node);
+    return node;
+  }
+
+  function drawWord(letters, centerY, startIndex) {
+    pen.font = '900 100px "Noto Sans", sans-serif';
+    const widths = letters.map(l => pen.measureText(l.c).width / 100);
+    const total = widths.reduce((a, b) => a + b, 0) + GAP * (letters.length - 1);
+    const size = WIDTH / total;
+    const baseline = centerY + size * .357;  // half the cap height
+    let x = (1000 - WIDTH) / 2;
+
+    letters.forEach((l, i) => {
+      const w = widths[i] * size;
+      const y = baseline - l.lift * size;
+      const spot = el("g", {
+        transform: `translate(${x + w / 2} ${y}) rotate(${l.tilt})`
+      }, art);
+      const g = el("g", { class: "letter", style: `--i:${startIndex + i}` }, spot);
+
+      for (let d = DEPTH; d > 0; d -= 2) {
+        el("text", { class: "side", x: d * .5, y: d, "font-size": size }, g)
+          .textContent = l.c;
+      }
+      el("text", { class: "face", fill: l.fill, "font-size": size }, g)
+        .textContent = l.c;
+
+      x += w + GAP * size;
+    });
+  }
+
+  function draw() {
+    art.replaceChildren();
+    drawWord(more, 226, 0);
+    drawWord(fun(), 560, more.length);
+  }
+
+  document.querySelector("button").addEventListener("click", () => {
+    uCount = uCount === MAX_U ? 1 : uCount + 1;
+    draw();
+  });
+
+  // Wait for the font so the letter spacing is measured correctly
+  document.fonts.load('900 100px "Noto Sans"', "MoreFun").then(draw, draw);
+</script>
+</body>
+</html>

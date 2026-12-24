@@ -1,0 +1,12 @@
+Make a headline as SVG on top of HTML.
+
+Words: Summer
+Mood: nostalgic, like the sign at a 1950s drive-in
+Size: font size 130, in a 560×260 frame
+Background: plain mustard #e9b949
+Light: from the upper left
+Font: Shrikhand from Google Fonts
+Main effect: a cream inline on red letters. One line, 2 wide, 3 in from the edge
+Supporting effects: a navy outline (visible width 6) and a navy shadow with no blur, shifted 7 to the lower right
+Rules: put every stroke under the fill. Round the stroke corners. Don't add anything I didn't ask for.
+Send back: a layer table (bottom layer first) and one HTML file

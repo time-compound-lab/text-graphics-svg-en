@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=block" rel="stylesheet">
+<style>
+  body { margin: 0; background: #fff6e0; }
+  h1 { margin: 0; width: 560px; height: 260px; }
+  svg { display: block; }
+  #word { font-family: "Lilita One", sans-serif; font-size: 130px; font-weight: 400; }
+</style>
+</head>
+<body>
+<h1>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="260" viewBox="0 0 560 260" role="img" aria-label="Summer">
+  <defs>
+    <text id="word" x="274" y="170" text-anchor="middle">Summer</text>
+    <!-- Runs from about the top of the S to the baseline -->
+    <linearGradient id="heat" gradientUnits="userSpaceOnUse" x1="0" y1="78" x2="0" y2="170">
+      <stop offset="0" stop-color="#ffd400"/>
+      <stop offset="1" stop-color="#e8202a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 1. Background -->
+  <rect width="560" height="260" fill="#fff6e0"/>
+
+  <!-- 2. Extrusion: lower right, depth 12 -->
+  <g fill="#0a1238" stroke="#0a1238" stroke-width="28" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#word" transform="translate(12 12)"/>
+    <use href="#word" transform="translate(11 11)"/>
+    <use href="#word" transform="translate(10 10)"/>
+    <use href="#word" transform="translate(9 9)"/>
+    <use href="#word" transform="translate(8 8)"/>
+    <use href="#word" transform="translate(7 7)"/>
+    <use href="#word" transform="translate(6 6)"/>
+    <use href="#word" transform="translate(5 5)"/>
+    <use href="#word" transform="translate(4 4)"/>
+    <use href="#word" transform="translate(3 3)"/>
+    <use href="#word" transform="translate(2 2)"/>
+    <use href="#word" transform="translate(1 1)"/>
+  </g>
+
+  <!-- 3. Outer outline: navy, 8 visible -->
+  <use href="#word" fill="#1f3a86" stroke="#1f3a86" stroke-width="28" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- 4. Inner outline: white, 6 visible -->
+  <use href="#word" fill="#ffffff" stroke="#ffffff" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- 5. Gradient fill, no stroke -->
+  <use href="#word" fill="url(#heat)"/>
+</svg>
+</h1>
+</body>
+</html>

@@ -1,0 +1,12 @@
+Make a headline as SVG on top of HTML.
+
+Words: Summer
+Mood: cool and elegant; an evening by the lake
+Size: font size 120, in a 560×260 frame
+Background: plain, very pale blue #eaf6f8
+Light: from above
+Font: Yeseva One from Google Fonts
+Main effect: a gradient fill, light blue at the top and deep indigo at the bottom
+Supporting effects: one faint, blurred shadow, 5 straight down
+Rules: put every stroke under the fill. Round the stroke corners. Don't add anything I didn't ask for.
+Send back: a layer table (bottom layer first) and one HTML file

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&amp;display=block">
+<style>
+  body { margin: 0; }
+  .headline {
+    width: 560px;
+    height: 260px;
+    margin: 0;
+    background: #e9b949;
+  }
+  .headline svg { display: block; }
+  #word {
+    font-family: "Shrikhand", serif;
+    font-size: 130px;
+    font-weight: 400;
+  }
+</style>
+</head>
+<body>
+<h1 class="headline">
+  <svg width="560" height="260" viewBox="0 0 560 260" role="img" aria-label="Summer" stroke-linejoin="round" stroke-linecap="round">
+    <defs>
+      <!-- Shows only the band 3 to 5 units from the letter edge -->
+      <mask id="inline-band" maskUnits="userSpaceOnUse" x="0" y="0" width="560" height="260">
+        <use href="#word" fill="none" stroke="#fff" stroke-width="10"></use>
+        <use href="#word" fill="none" stroke="#000" stroke-width="6"></use>
+      </mask>
+    </defs>
+
+    <!-- 2. Shadow -->
+    <use href="#word" x="7" y="7" fill="#1b2a4e" stroke="#1b2a4e" stroke-width="12" paint-order="stroke"></use>
+
+    <!-- 3. Outline: 12 wide, 6 visible -->
+    <use href="#word" fill="none" stroke="#1b2a4e" stroke-width="12"></use>
+
+    <!-- 4. Red letters (the source text for every layer) -->
+    <g fill="#c92f22">
+      <text id="word" x="276.5" y="173" text-anchor="middle" textLength="516">Summer</text>
+    </g>
+
+    <!-- 5. Cream inline -->
+    <g mask="url(#inline-band)">
+      <use href="#word" fill="#fff1d0"></use>
+    </g>
+  </svg>
+</h1>
+
+
+</body></html>

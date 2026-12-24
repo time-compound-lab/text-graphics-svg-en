@@ -1,0 +1,25 @@
+<svg width="400" height="180"
+  xmlns="http://www.w3.org/2000/svg">
+  <style>
+  @import "https://fonts.googleapis.com/\
+css2?family=Cherry+Bomb+One";
+  </style>
+  <defs>
+    <text id="w" x="196" y="128" text-anchor="middle"
+      font-family="Cherry Bomb One"
+      font-weight="400"
+      font-size="120">Float</text>
+    <!-- Give the blur room -->
+    <filter id="blur" x="-20%" y="-30%"
+      width="140%" height="160%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+  <use href="#w" x="8" y="8" fill="#000000"
+       stroke="#000000" stroke-width="18"
+       stroke-linejoin="round"
+       opacity="0.45" filter="url(#blur)"/>
+  <use href="#w" fill="#1d3557" stroke="#1d3557"
+       stroke-width="18" stroke-linejoin="round"/>
+  <use href="#w" fill="#ffd23f"/>
+</svg>

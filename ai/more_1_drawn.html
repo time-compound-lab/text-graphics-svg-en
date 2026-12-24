@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>More Fun</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@900&amp;display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #ffd02e;
+  }
+
+  /* HTML layer, underneath */
+  .disc {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    width: min(92vw, 112vh);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #ffa62b;
+    transform: translate(-50%, -50%);
+  }
+
+  /* SVG layer, on top */
+  h1 { position: relative; z-index: 1; margin: 0; line-height: 0; }
+  button {
+    padding: 0;
+    border: 0;
+    border-radius: 32px;
+    background: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:focus-visible { outline: 6px solid #1d1238; }
+  svg {
+    display: block;
+    width: min(94vw, 118vh);
+    height: auto;
+    overflow: visible;
+  }
+  text {
+    font-family: "Noto Sans", sans-serif;
+    font-weight: 900;
+    text-anchor: middle;
+    stroke-linejoin: round;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .side { fill: #1d1238; stroke: #1d1238; stroke-width: 12; }
+  .face { stroke: #1d1238; stroke-width: 12; paint-order: stroke; }
+
+  .letter {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: land .75s both;
+    animation-delay: calc(var(--i) * 55ms);
+  }
+  @keyframes land {
+    0%   { transform: translateY(-160px) scale(.85, 1.15); opacity: 0; }
+    45%  { transform: translateY(0) scale(1.16, .78); opacity: 1; }
+    68%  { transform: translateY(-26px) scale(.95, 1.07); }
+    86%  { transform: translateY(0) scale(1.04, .95); }
+    100% { transform: none; opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .letter { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="disc"></div>
+
+  <h1>
+    <button type="button" aria-label="More Fun">
+      <svg id="art" viewBox="0 0 1000 800" aria-hidden="true"><g transform="translate(212.99533402540172 338.9665687089999) rotate(-6)"><g class="letter" style="--i:0"><text class="side" x="8" y="16" font-size="316.4329655714283">M</text><text class="side" x="7" y="14" font-size="316.4329655714283">M</text><text class="side" x="6" y="12" font-size="316.4329655714283">M</text><text class="side" x="5" y="10" font-size="316.4329655714283">M</text><text class="side" x="4" y="8" font-size="316.4329655714283">M</text><text class="side" x="3" y="6" font-size="316.4329655714283">M</text><text class="side" x="2" y="4" font-size="316.4329655714283">M</text><text class="side" x="1" y="2" font-size="316.4329655714283">M</text><text class="face" fill="#ff4b3e" font-size="316.4329655714283">M</text></g></g><g transform="translate(476.2675517240623 323.14492043042844) rotate(5)"><g class="letter" style="--i:1"><text class="side" x="8" y="16" font-size="316.4329655714283">o</text><text class="side" x="7" y="14" font-size="316.4329655714283">o</text><text class="side" x="6" y="12" font-size="316.4329655714283">o</text><text class="side" x="5" y="10" font-size="316.4329655714283">o</text><text class="side" x="4" y="8" font-size="316.4329655714283">o</text><text class="side" x="3" y="6" font-size="316.4329655714283">o</text><text class="side" x="2" y="4" font-size="316.4329655714283">o</text><text class="side" x="1" y="2" font-size="316.4329655714283">o</text><text class="face" fill="#ffffff" font-size="316.4329655714283">o</text></g></g><g transform="translate(660.7479561670534 342.1308983647142) rotate(-4)"><g class="letter" style="--i:2"><text class="side" x="8" y="16" font-size="316.4329655714283">r</text><text class="side" x="7" y="14" font-size="316.4329655714283">r</text><text class="side" x="6" y="12" font-size="316.4329655714283">r</text><text class="side" x="5" y="10" font-size="316.4329655714283">r</text><text class="side" x="4" y="8" font-size="316.4329655714283">r</text><text class="side" x="3" y="6" font-size="316.4329655714283">r</text><text class="side" x="2" y="4" font-size="316.4329655714283">r</text><text class="side" x="1" y="2" font-size="316.4329655714283">r</text><text class="face" fill="#2f6bff" font-size="316.4329655714283">r</text></g></g><g transform="translate(842.2222329519643 326.30925008614275) rotate(7)"><g class="letter" style="--i:3"><text class="side" x="8" y="16" font-size="316.4329655714283">e</text><text class="side" x="7" y="14" font-size="316.4329655714283">e</text><text class="side" x="6" y="12" font-size="316.4329655714283">e</text><text class="side" x="5" y="10" font-size="316.4329655714283">e</text><text class="side" x="4" y="8" font-size="316.4329655714283">e</text><text class="side" x="3" y="6" font-size="316.4329655714283">e</text><text class="side" x="2" y="4" font-size="316.4329655714283">e</text><text class="side" x="1" y="2" font-size="316.4329655714283">e</text><text class="face" fill="#ff8fcf" font-size="316.4329655714283">e</text></g></g><g transform="translate(182.3104593139604 722.0216657498802) rotate(-5)"><g class="letter" style="--i:4"><text class="side" x="8" y="16" font-size="453.8422009800565">F</text><text class="side" x="7" y="14" font-size="453.8422009800565">F</text><text class="side" x="6" y="12" font-size="453.8422009800565">F</text><text class="side" x="5" y="10" font-size="453.8422009800565">F</text><text class="side" x="4" y="8" font-size="453.8422009800565">F</text><text class="side" x="3" y="6" font-size="453.8422009800565">F</text><text class="side" x="2" y="4" font-size="453.8422009800565">F</text><text class="side" x="1" y="2" font-size="453.8422009800565">F</text><text class="face" fill="#19b37a" font-size="453.8422009800565">F</text></g></g><g transform="translate(470.2733219856414 694.7911336910768) rotate(6)"><g class="letter" style="--i:5"><text class="side" x="8" y="16" font-size="453.8422009800565">u</text><text class="side" x="7" y="14" font-size="453.8422009800565">u</text><text class="side" x="6" y="12" font-size="453.8422009800565">u</text><text class="side" x="5" y="10" font-size="453.8422009800565">u</text><text class="side" x="4" y="8" font-size="453.8422009800565">u</text><text class="side" x="3" y="6" font-size="453.8422009800565">u</text><text class="side" x="2" y="4" font-size="453.8422009800565">u</text><text class="side" x="1" y="2" font-size="453.8422009800565">u</text><text class="face" fill="#ffffff" font-size="453.8422009800565">u</text></g></g><g transform="translate(787.962862671681 722.0216657498802) rotate(-5)"><g class="letter" style="--i:6"><text class="side" x="8" y="16" font-size="453.8422009800565">n</text><text class="side" x="7" y="14" font-size="453.8422009800565">n</text><text class="side" x="6" y="12" font-size="453.8422009800565">n</text><text class="side" x="5" y="10" font-size="453.8422009800565">n</text><text class="side" x="4" y="8" font-size="453.8422009800565">n</text><text class="side" x="3" y="6" font-size="453.8422009800565">n</text><text class="side" x="2" y="4" font-size="453.8422009800565">n</text><text class="side" x="1" y="2" font-size="453.8422009800565">n</text><text class="face" fill="#2f6bff" font-size="453.8422009800565">n</text></g></g></svg>
+    </button>
+  </h1>
+
+
+</body></html>

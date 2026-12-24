@@ -1,0 +1,18 @@
+<svg width="330" height="170"
+  xmlns="http://www.w3.org/2000/svg">
+  <style>
+  @import "https://fonts.googleapis.com/\
+css2?family=Alfa+Slab+One";
+  </style>
+  <defs>
+    <text id="w" x="165" y="130" text-anchor="middle"
+      font-family="Alfa Slab One"
+      font-weight="400"
+      font-size="120">Old</text>
+  </defs>
+  <!-- Two plates, slipped opposite ways -->
+  <use href="#w" x="-4" y="-3" fill="#3ddcf2"
+       style="mix-blend-mode:multiply"/>
+  <use href="#w" x="4" y="3" fill="#f53d7d"
+       style="mix-blend-mode:multiply"/>
+</svg>

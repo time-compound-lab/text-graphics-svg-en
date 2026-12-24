@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeseva+One&display=swap">
+<style>
+  body { margin: 0; }
+  svg { display: block; }
+  .word {
+    font-family: "Yeseva One", serif;
+    font-size: 120px;
+    font-weight: 400;
+  }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="260" viewBox="0 0 560 260" role="img" aria-label="Summer">
+  <defs>
+    <!-- Runs from the top of the capital S to the baseline -->
+    <linearGradient id="fill" gradientUnits="userSpaceOnUse" x1="0" y1="88" x2="0" y2="172">
+      <stop offset="0" stop-color="#62b0de"/>
+      <stop offset="1" stop-color="#2b2468"/>
+    </linearGradient>
+    <filter id="blur" filterUnits="userSpaceOnUse" x="0" y="0" width="560" height="260">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+
+  <!-- 1. Background -->
+  <rect width="560" height="260" fill="#eaf6f8"/>
+
+  <!-- 2. Shadow: 5 straight down -->
+  <text class="word" x="280" y="177" text-anchor="middle" fill="#2b2468" fill-opacity="0.22" filter="url(#blur)">Summer</text>
+
+  <!-- 3. Gradient fill -->
+  <text class="word" x="280" y="172" text-anchor="middle" fill="url(#fill)">Summer</text>
+</svg>
+</body>
+</html>

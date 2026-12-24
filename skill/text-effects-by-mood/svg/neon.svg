@@ -1,0 +1,27 @@
+<svg width="420" height="190"
+  xmlns="http://www.w3.org/2000/svg">
+  <style>
+  @import "https://fonts.googleapis.com/\
+css2?family=Varela+Round";
+  </style>
+  <defs>
+    <text id="w" x="210" y="126" text-anchor="middle"
+      font-family="Varela Round"
+      font-weight="400"
+      font-size="120">Night</text>
+    <filter id="far" x="-30%" y="-50%"
+      width="160%" height="200%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="near" x="-30%" y="-50%"
+      width="160%" height="200%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+  <rect width="420" height="190" fill="#14213d"/>
+  <use href="#w" fill="#7df9ff" stroke="#7df9ff"
+       stroke-width="6" filter="url(#far)"/>
+  <use href="#w" fill="#7df9ff" stroke="#7df9ff"
+       stroke-width="3" filter="url(#near)"/>
+  <use href="#w" fill="#e8feff"/>
+</svg>

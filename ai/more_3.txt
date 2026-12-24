@@ -1,0 +1,1 @@
+Make the extrusion a darker navy than the outer outline. Add one shadow at the very bottom: the same width as the outer outline (fill + stroke 22), black, shifted 12 right and 14 down, blur 5, opacity 0.35. Don't change any other layer.

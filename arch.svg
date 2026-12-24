@@ -1,0 +1,23 @@
+<svg width="400" height="170"
+  xmlns="http://www.w3.org/2000/svg">
+  <style>
+  @import "https://fonts.googleapis.com/\
+css2?family=Lilita+One";
+  </style>
+  <defs>
+    <!-- The path the letters sit on -->
+    <path id="arc"
+      d="M 30,150 A 260,260 0 0 1 370,150"/>
+    <text id="w" font-size="50"
+      font-family="Lilita One"
+      font-weight="400">
+      <textPath href="#arc" startOffset="50%"
+        text-anchor="middle">SO EXCITING</textPath>
+    </text>
+  </defs>
+  <use href="#w" fill="#1d3557" stroke="#1d3557"
+       stroke-width="14" stroke-linejoin="round"/>
+  <use href="#w" fill="#ffffff" stroke="#ffffff"
+       stroke-width="7" stroke-linejoin="round"/>
+  <use href="#w" fill="#e63946"/>
+</svg>

@@ -1,0 +1,22 @@
+<svg width="400" height="190"
+  xmlns="http://www.w3.org/2000/svg">
+  <style>
+  @import "https://fonts.googleapis.com/\
+css2?family=Sniglet:wght@800";
+  </style>
+  <defs>
+    <text id="w" x="200" y="118" text-anchor="middle"
+      font-family="Sniglet"
+      font-weight="800"
+      font-size="64">NOTICE</text>
+  </defs>
+  <!-- 1 Panel -->
+  <rect x="30" y="30" width="340" height="130"
+        rx="14" fill="#1d3557"/>
+  <!-- 2 Inner line: 8 in, radius 14-8 -->
+  <rect x="38" y="38" width="324" height="114"
+        rx="6" fill="none" stroke="#ffffff"
+        stroke-width="3"/>
+  <!-- 3 Letters -->
+  <use href="#w" fill="#ffffff"/>
+</svg>

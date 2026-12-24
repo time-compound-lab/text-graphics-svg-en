@@ -1,0 +1,1 @@
+Make a "More Fun" headline that feels fun. Send it back as SVG on top of HTML, in one file. Use Noto Sans Black for the font.

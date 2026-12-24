@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; }
+  h1 { margin: 0; width: 560px; height: 260px; }
+  svg { display: block; }
+
+  #word {
+    font-family: "Varela Round", sans-serif;
+    font-size: 130px;
+    font-weight: 400;
+    text-anchor: middle;
+    paint-order: stroke fill;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+
+  .far  { fill: #ff1f8f; stroke: #ff1f8f; stroke-width: 12px; opacity: .75; }
+  .near { fill: #ff4fa8; stroke: #ff4fa8; stroke-width: 6px; }
+  .tube { fill: #fff4fa; stroke: none; }
+</style>
+</head>
+<body>
+<h1>
+  <svg width="560" height="260" viewBox="0 0 560 260" role="img" aria-label="Summer" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <text id="word" x="280" y="175">Summer</text>
+
+      <filter id="blur-far" filterUnits="userSpaceOnUse" x="0" y="0" width="560" height="260" color-interpolation-filters="sRGB">
+        <feGaussianBlur stdDeviation="13"/>
+      </filter>
+      <filter id="blur-near" filterUnits="userSpaceOnUse" x="0" y="0" width="560" height="260" color-interpolation-filters="sRGB">
+        <feGaussianBlur stdDeviation="4"/>
+      </filter>
+    </defs>
+
+    <!-- 1. Background -->
+    <rect width="560" height="260" fill="#14213d"/>
+
+    <!-- 2. Far glow -->
+    <g filter="url(#blur-far)"><use href="#word" class="far"/></g>
+
+    <!-- 3. Near glow -->
+    <g filter="url(#blur-near)"><use href="#word" class="near"/></g>
+
+    <!-- 4. Tube -->
+    <use href="#word" class="tube"/>
+  </svg>
+</h1>
+</body>
+</html>

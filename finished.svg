@@ -1,0 +1,40 @@
+<svg width="520" height="190"
+  xmlns="http://www.w3.org/2000/svg">
+  <style>
+  @import "https://fonts.googleapis.com/\
+css2?family=Lilita+One";
+  </style>
+  <defs>
+    <text id="w" x="256" y="126" text-anchor="middle"
+      font-family="Lilita One"
+      font-weight="400" font-size="76">More Fun</text>
+    <linearGradient id="fill"
+      x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.2" stop-color="#ffd23f"/>
+      <stop offset="0.8" stop-color="#e63946"/>
+    </linearGradient>
+    <filter id="blur" x="-20%" y="-40%"
+      width="140%" height="180%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+  <!-- 5 Shadow -->
+  <use href="#w" x="12" y="14" fill="#000000"
+       stroke="#000000" stroke-width="22"
+       stroke-linejoin="round"
+       opacity="0.35" filter="url(#blur)"/>
+  <!-- 4 Extrusion: 4 copies, 2 apart -->
+  <g fill="#0b1a2e" stroke="#0b1a2e"
+     stroke-width="22" stroke-linejoin="round">
+    <use href="#w" x="8" y="8"/>
+    <use href="#w" x="6" y="6"/>
+    <use href="#w" x="4" y="4"/>
+    <use href="#w" x="2" y="2"/>
+  </g>
+  <!-- 3 Outer, 2 inner, 1 fill -->
+  <use href="#w" fill="#1d3557" stroke="#1d3557"
+       stroke-width="22" stroke-linejoin="round"/>
+  <use href="#w" fill="#ffffff" stroke="#ffffff"
+       stroke-width="10" stroke-linejoin="round"/>
+  <use href="#w" fill="url(#fill)"/>
+</svg>
