@@ -21,5 +21,10 @@ css2?family=Cherry+Bomb+One";
        opacity="0.45" filter="url(#blur)"/>
   <use href="#w" fill="#1d3557" stroke="#1d3557"
        stroke-width="18" stroke-linejoin="round"/>
+  <!-- Thinner lines close the holes -->
+  <use href="#w" fill="none" stroke="#1d3557"
+       stroke-width="16" stroke-linejoin="round"/>
+  <use href="#w" fill="none" stroke="#1d3557"
+       stroke-width="10" stroke-linejoin="round"/>
   <use href="#w" fill="#ffd23f"/>
 </svg>

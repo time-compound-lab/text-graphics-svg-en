@@ -135,7 +135,7 @@ If you're filling with a photo, always add the name of a thick font, as in "Set 
 | Layer (bottom first) | Contents, stroke width |
 | --- | --- |
 | 1 Shadow | Black. Fill + stroke 18. Shifted 8 right and 8 down, blur 4, opacity 0.45 |
-| 2 Outline | Navy. Fill + stroke 18 |
+| 2 Outline | Navy. Fill + stroke 18, then strokes 16 and 10 to close the holes |
 | 3 Fill | Yellow |
 
 ### Mood Knobs

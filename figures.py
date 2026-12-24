@@ -15,7 +15,6 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 from fontTools.pens.boundsPen import BoundsPen
-from fontTools.pens.recordingPen import RecordingPen
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.ttLib import TTFont
 
@@ -255,10 +254,6 @@ def code_figure(src_name, out_name, bg=CREAM):
     i = inner.index("<use", inner.index("</defs>"))
     inner = inner.replace("<pattern ", '<pattern data-art="1" ')
     i = inner.index("<use", inner.index("</defs>"))
-    if src_name == "shadow.svg":   # the printed PDF can leave a dot in the round hole of the "o"; thinner lines cover it
-        j = inner.rindex("  <use")
-        inner = inner[:j] + "".join(f'<use href="#w" fill="none" stroke="{NAVY}" stroke-width="{k}" stroke-linejoin="round"/>'
-                                    for k in (16, 13, 10)) + inner[j:]
     save(out_name, svg(w, h, f'<rect width="{w}" height="{h}" fill="{bg}"/>{inner[:i]}<g data-art="1">{inner[i:].rstrip()}</g>'))
 
 
@@ -1243,13 +1238,28 @@ def fig18_1():
 BOLD = (SANS, 700)
 
 
+def joints(d):
+    """The points where one line or curve of the path ends and the next begins, each counted once."""
+    pts, x, y = [], 0.0, 0.0
+    for op, nums in re.findall(r"([A-Za-z])([^A-Za-z]*)", d):
+        v = [float(n) for n in re.findall(r"-?[\d.]+", nums)]
+        if op not in "MLHVQCZ":
+            raise ValueError(op)
+        if op == "Z":
+            continue
+        x, y = (v[0], y) if op == "H" else (x, v[0]) if op == "V" else v[-2:]
+        if (x, y) not in pts:
+            pts.append((x, y))
+    return pts
+
+
 def glyph(font, ch):
     t = ttf(font)
     gs, name = t.getGlyphSet(), t.getBestCmap()[ord(ch)]
-    pen, rec = SVGPathPen(gs), RecordingPen()
+    pen = SVGPathPen(gs)
     gs[name].draw(pen)
-    gs[name].draw(rec)
-    return pen.getCommands(), gs[name].width, [args[-1] for _, args in rec.value if args and args[-1]]
+    d = pen.getCommands()
+    return d, gs[name].width, joints(d)
 
 
 def figA_1():
@@ -1261,7 +1271,7 @@ def figA_1():
     f.add(text(left, base, "g", size, SANS, anchor="start", weight=700))
     f.add(f'<path transform="translate({right:.1f} {base}) scale({s} {-s})" d="{d}" fill="{PALE}" stroke="{INK}" stroke-width="{1.2 / s:.2f}"/>')
     for px, py in pts:
-        f.add(f'<circle cx="{right + px * s:.1f}" cy="{base - py * s:.1f}" r="2.6" fill="{INK}"/>')
+        f.add(f'<circle cx="{right + px * s:.1f}" cy="{base - py * s:.1f}" r="2.3" fill="{INK}"/>')
     f.label(140, "A text element", 280)
     f.label(420, f"A path element ({len(pts)} points)", 280)
     f.save("figA-1_text_path.svg")
